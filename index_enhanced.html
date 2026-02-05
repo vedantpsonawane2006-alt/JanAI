@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JanAI - AI for Communities</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles_enhanced.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <svg width="64" height="64" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-gradient)"/>
+                    <path d="M16 8L22 14H10L16 8Z" fill="white"/>
+                    <rect x="10" y="14" width="12" height="10" rx="2" fill="white"/>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#667eea"/>
+                            <stop offset="1" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="loading-text">JanAI</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Voice Assistant Float Button -->
+    <button class="voice-assistant-fab" id="voiceFab" aria-label="Voice Assistant">
+        <i class="fas fa-microphone"></i>
+        <span class="pulse-ring"></span>
+    </button>
+
+    <!-- Voice Assistant Modal -->
+    <div id="voiceModal" class="voice-modal">
+        <div class="voice-modal-content">
+            <div class="voice-modal-header">
+                <h3>Voice Assistant</h3>
+                <button class="voice-close" id="voiceClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="voice-modal-body">
+                <div class="voice-visualizer" id="voiceVisualizer">
+                    <div class="voice-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div class="voice-status" id="voiceStatus">Tap to speak</div>
+                    <div class="voice-wave">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                
+                <div class="voice-controls">
+                    <button class="voice-btn voice-btn-primary" id="voiceToggle">
+                        <i class="fas fa-microphone"></i>
+                        <span>Start Listening</span>
+                    </button>
+                </div>
+
+                <div class="voice-language-selector">
+                    <label for="voiceLanguage">
+                        <i class="fas fa-language"></i>
+                        Select Language
+                    </label>
+                    <select id="voiceLanguage" class="voice-language-select">
+                        <option value="en-IN">English (India)</option>
+                        <option value="hi-IN">हिन्दी (Hindi)</option>
+                        <option value="bn-IN">বাংলা (Bengali)</option>
+                        <option value="te-IN">తెలుగు (Telugu)</option>
+                        <option value="mr-IN">मराठी (Marathi)</option>
+                        <option value="ta-IN">தமிழ் (Tamil)</option>
+                        <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+                        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+                        <option value="ml-IN">മലയാളം (Malayalam)</option>
+                        <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+                    </select>
+                </div>
+
+                <div class="voice-transcript" id="voiceTranscript">
+                    <div class="transcript-header">Conversation</div>
+                    <div class="transcript-content" id="transcriptContent">
+                        <div class="transcript-empty">
+                            <i class="fas fa-comment-dots"></i>
+                            <p>Your conversation will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-gradient-nav)"/>
+                    <path d="M16 8L22 14H10L16 8Z" fill="white"/>
+                    <rect x="10" y="14" width="12" height="10" rx="2" fill="white"/>
+                    <defs>
+                        <linearGradient id="logo-gradient-nav" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#667eea"/>
+                            <stop offset="1" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>JanAI</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-page="home" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a></li>
+                <li><a href="#ai-assistant" data-page="ai-assistant" class="nav-link">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Assistant</span>
+                </a></li>
+                <li><a href="#community" data-page="community" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Community</span>
+                </a></li>
+                <li><a href="#knowledge" data-page="knowledge" class="nav-link">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge Hub</span>
+                </a></li>
+                <li><a href="#opportunities" data-page="opportunities" class="nav-link">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Opportunities</span>
+                </a></li>
+                <li><a href="#issues" data-page="issues" class="nav-link">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Public Issues</span>
+                </a></li>
+                <li><a href="#contact" data-page="contact" class="nav-link">
+                    <i class="fas fa-phone"></i>
+                    <span>Contact</span>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-background">
+                <div class="hero-gradient"></div>
+                <div class="hero-pattern"></div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-content" data-aos="fade-right">
+                    <div class="hero-badge">
+                        <span class="badge-icon">✨</span>
+                        <span>AI-Powered Community Platform</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Empowering Communities with
+                        <span class="gradient-text typing-effect">Artificial Intelligence</span>
+                    </h1>
+                    <p class="hero-description">
+                        Access government schemes, find opportunities, get AI guidance, and connect with your community—all in simple language, without confusion.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" data-page="ai-assistant">
+                            <span>Talk to AI Assistant</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn btn-secondary" data-page="opportunities">
+                            <i class="fas fa-search"></i>
+                            <span>Explore Opportunities</span>
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat" data-aos="fade-up" data-aos-delay="100">
+                            <div class="stat-number" data-count="10000">0</div>
+                            <div class="stat-label">Community Members</div>
+                        </div>
+                        <div class="stat" data-aos="fade-up" data-aos-delay="200">
+                            <div class="stat-number" data-count="500">0</div>
+                            <div class="stat-label">Schemes Listed</div>
+                        </div>
+                        <div class="stat" data-aos="fade-up" data-aos-delay="300">
+                            <div class="stat-icon">⚡</div>
+                            <div class="stat-label">24/7 AI Support</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-illustration" data-aos="fade-left">
+                    <div class="illustration-container">
+                        <div class="floating-card card-1">
+                            <div class="card-icon">💼</div>
+                            <div class="card-text">Find Jobs</div>
+                        </div>
+                        <div class="floating-card card-2">
+                            <div class="card-icon">🎓</div>
+                            <div class="card-text">Get Education</div>
+                        </div>
+                        <div class="floating-card card-3">
+                            <div class="card-icon">🏛️</div>
+                            <div class="card-text">Access Schemes</div>
+                        </div>
+                        <div class="ai-bot">
+                            <div class="bot-face">
+                                <div class="bot-eyes">
+                                    <div class="eye"></div>
+                                    <div class="eye"></div>
+                                </div>
+                                <div class="bot-smile"></div>
+                            </div>
+                            <div class="bot-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-badge">Features</span>
+                    <h2>Everything You Need in One Place</h2>
+                    <p>Simple, accessible, and powered by AI to help you navigate opportunities</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card" data-page="knowledge" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon-wrapper">
+                            <div class="feature-icon icon-blue">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                        </div>
+                        <h3>Knowledge Hub</h3>
+                        <p>Get simple explanations of government schemes, services, and your rights</p>
+                        <button class="feature-link">
+                            <span>Explore</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="feature-card" data-page="opportunities" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-icon-wrapper">
+                            <div class="feature-icon icon-purple">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                        </div>
+                        <h3>Find Opportunities</h3>
+                        <p>AI-matched jobs, courses, internships, and volunteering programs</p>
+                        <button class="feature-link">
+                            <span>Browse</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="feature-card" data-page="ai-assistant" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-icon-wrapper">
+                            <div class="feature-icon icon-green">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                        </div>
+                        <h3>AI Assistant</h3>
+                        <p>Ask questions, get guidance, and receive help in simple language</p>
+                        <button class="feature-link">
+                            <span>Chat Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="feature-card" data-page="community" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-icon-wrapper">
+                            <div class="feature-icon icon-orange">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <h3>Community Connect</h3>
+                        <p>Share experiences, help others, and stay informed about local events</p>
+                        <button class="feature-link">
+                            <span>Join</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="feature-card" data-page="issues" data-aos="fade-up" data-aos-delay="500">
+                        <div class="feature-icon-wrapper">
+                            <div class="feature-icon icon-red">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                        </div>
+                        <h3>Report Issues</h3>
+                        <p>Anonymously report problems in your community and track resolutions</p>
+                        <button class="feature-link">
+                            <span>Report</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="feature-card" data-page="contact" data-aos="fade-up" data-aos-delay="600">
+                        <div class="feature-icon-wrapper">
+                            <div class="feature-icon icon-teal">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                        </div>
+                        <h3>24/7 Support</h3>
+                        <p>Access emergency helplines and get assistance whenever you need it</p>
+                        <button class="feature-link">
+                            <span>Get Help</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-badge">Simple Process</span>
+                    <h2>How It Works</h2>
+                    <p>Get started in three easy steps</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h3>Ask Your Question</h3>
+                        <p>Use voice or text to ask anything in your preferred language</p>
+                    </div>
+                    <div class="step-arrow" data-aos="fade-up" data-aos-delay="150">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>AI Processes</h3>
+                        <p>Our AI understands your needs and finds the best information</p>
+                    </div>
+                    <div class="step-arrow" data-aos="fade-up" data-aos-delay="250">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="step-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Get Solutions</h3>
+                        <p>Receive clear guidance, links, and next steps to take action</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section" data-aos="fade-up">
+            <div class="container">
+                <div class="cta-card">
+                    <div class="cta-content">
+                        <h2>Ready to Get Started?</h2>
+                        <p>Join thousands of community members already benefiting from AI-powered assistance</p>
+                        <button class="btn btn-white" data-page="ai-assistant">
+                            <i class="fas fa-comments"></i>
+                            <span>Start Chatting Now</span>
+                        </button>
+                    </div>
+                    <div class="cta-illustration">
+                        <i class="fas fa-comments-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- AI ASSISTANT PAGE -->
+    <div id="ai-assistant" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1 data-aos="fade-up">AI Assistant</h1>
+                <p data-aos="fade-up" data-aos-delay="100">Get instant help with government schemes, opportunities, and more</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="chat-container" data-aos="fade-up">
+                <div class="chat-sidebar">
+                    <div class="chat-sidebar-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" data-prompt="What government schemes am I eligible for?">
+                            <i class="fas fa-landmark"></i>
+                            <span>Government Schemes</span>
+                        </button>
+                        <button class="quick-action-btn" data-prompt="Show me job opportunities">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Job Opportunities</span>
+                        </button>
+                        <button class="quick-action-btn" data-prompt="What educational programs are available?">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Education Programs</span>
+                        </button>
+                        <button class="quick-action-btn" data-prompt="How do I apply for a ration card?">
+                            <i class="fas fa-id-card"></i>
+                            <span>Document Help</span>
+                        </button>
+                        <button class="quick-action-btn" data-prompt="What are my legal rights?">
+                            <i class="fas fa-gavel"></i>
+                            <span>Legal Rights</span>
+                        </button>
+                    </div>
+                    <div class="chat-features">
+                        <div class="feature-item">
+                            <i class="fas fa-language"></i>
+                            <span>Multi-language support</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-microphone"></i>
+                            <span>Voice input available</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-lock"></i>
+                            <span>Private & secure</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <div class="chat-header-info">
+                            <div class="chat-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3>JanAI Assistant</h3>
+                                <span class="chat-status">
+                                    <span class="status-dot"></span>
+                                    Always available
+                                </span>
+                            </div>
+                        </div>
+                        <button class="chat-voice-btn" id="chatVoiceBtn">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message-group ai-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-bubble">
+                                <div class="message-text">
+                                    <p>👋 Hello! I'm your AI assistant. I'm here to help you with:</p>
+                                    <ul>
+                                        <li>Finding government schemes you're eligible for</li>
+                                        <li>Discovering job and education opportunities</li>
+                                        <li>Understanding your rights and services</li>
+                                        <li>Answering questions in simple language</li>
+                                    </ul>
+                                    <p>How can I help you today?</p>
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <button class="chat-attach-btn">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <input 
+                                type="text" 
+                                class="chat-input" 
+                                id="chatInput" 
+                                placeholder="Type your message or use voice..."
+                                autocomplete="off"
+                            >
+                            <button class="chat-voice-input-btn" id="chatVoiceInputBtn">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="chat-send-btn" id="chatSendBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="chat-input-hint">
+                            <i class="fas fa-info-circle"></i>
+                            Press Enter to send, Shift + Enter for new line
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include other pages (community, knowledge, opportunities, issues, contact) -->
+    <!-- For brevity, I'll add placeholders - you can expand these -->
+    
+    <div id="community" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Community Connect</h1>
+                <p>Share experiences and help each other grow</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="coming-soon">
+                <i class="fas fa-users"></i>
+                <h2>Community Features</h2>
+                <p>Connect, share, and support each other</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="knowledge" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Knowledge Hub</h1>
+                <p>Learn about schemes, services, and your rights</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="coming-soon">
+                <i class="fas fa-book"></i>
+                <h2>Knowledge Resources</h2>
+                <p>Access comprehensive information and guides</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="opportunities" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Opportunities</h1>
+                <p>Find jobs, courses, and programs</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="coming-soon">
+                <i class="fas fa-briefcase"></i>
+                <h2>Opportunity Board</h2>
+                <p>Discover your next career move or learning path</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="issues" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Public Issues</h1>
+                <p>Report and track community problems</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="coming-soon">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Issue Reporting</h2>
+                <p>Help improve your community anonymously</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Contact & Help</h1>
+                <p>Get support when you need it most</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="emergency-section" data-aos="fade-up">
+                <div class="emergency-card">
+                    <div class="emergency-header">
+                        <h2>🚨 Emergency Helplines</h2>
+                        <p>If you're in immediate danger, call these numbers</p>
+                    </div>
+                    <div class="helplines-grid">
+                        <a href="tel:100" class="helpline-item emergency">
+                            <div class="helpline-icon">🚔</div>
+                            <div class="helpline-info">
+                                <div class="helpline-name">Police</div>
+                                <div class="helpline-number">100</div>
+                            </div>
+                        </a>
+                        <a href="tel:108" class="helpline-item emergency">
+                            <div class="helpline-icon">🚑</div>
+                            <div class="helpline-info">
+                                <div class="helpline-name">Ambulance</div>
+                                <div class="helpline-number">108</div>
+                            </div>
+                        </a>
+                        <a href="tel:101" class="helpline-item emergency">
+                            <div class="helpline-icon">🚒</div>
+                            <div class="helpline-info">
+                                <div class="helpline-name">Fire</div>
+                                <div class="helpline-number">101</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="helplines-section" data-aos="fade-up" data-aos-delay="100">
+                <h2>Important Helplines</h2>
+                <div class="helplines-grid">
+                    <a href="tel:1091" class="helpline-item">
+                        <div class="helpline-icon">👩</div>
+                        <div class="helpline-info">
+                            <div class="helpline-name">Women Helpline</div>
+                            <div class="helpline-number">1091</div>
+                            <div class="helpline-desc">24/7 support for women</div>
+                        </div>
+                    </a>
+                    <a href="tel:1098" class="helpline-item">
+                        <div class="helpline-icon">👶</div>
+                        <div class="helpline-info">
+                            <div class="helpline-name">Child Helpline</div>
+                            <div class="helpline-number">1098</div>
+                            <div class="helpline-desc">Help for children</div>
+                        </div>
+                    </a>
+                    <a href="tel:08046110007" class="helpline-item">
+                        <div class="helpline-icon">🧠</div>
+                        <div class="helpline-info">
+                            <div class="helpline-name">Mental Health</div>
+                            <div class="helpline-number">080-46110007</div>
+                            <div class="helpline-desc">NIMHANS support</div>
+                        </div>
+                    </a>
+                    <a href="tel:14567" class="helpline-item">
+                        <div class="helpline-icon">👴</div>
+                        <div class="helpline-info">
+                            <div class="helpline-name">Senior Citizens</div>
+                            <div class="helpline-number">14567</div>
+                            <div class="helpline-desc">Elderly support</div>
+                        </div>
+                    </a>
+                    <a href="tel:15100" class="helpline-item">
+                        <div class="helpline-icon">⚖️</div>
+                        <div class="helpline-info">
+                            <div class="helpline-name">Legal Aid</div>
+                            <div class="helpline-number">15100</div>
+                            <div class="helpline-desc">Free legal advice</div>
+                        </div>
+                    </a>
+                    <a href="tel:1930" class="helpline-item">
+                        <div class="helpline-icon">🛡️</div>
+                        <div class="helpline-info">
+                            <div class="helpline-name">Cyber Crime</div>
+                            <div class="helpline-number">1930</div>
+                            <div class="helpline-desc">Report online fraud</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="32" height="32" rx="8" fill="url(#logo-gradient-footer)"/>
+                            <path d="M16 8L22 14H10L16 8Z" fill="white"/>
+                            <rect x="10" y="14" width="12" height="10" rx="2" fill="white"/>
+                            <defs>
+                                <linearGradient id="logo-gradient-footer" x1="0" y1="0" x2="32" y2="32">
+                                    <stop stop-color="#667eea"/>
+                                    <stop offset="1" stop-color="#764ba2"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span>JanAI</span>
+                    </div>
+                    <p>Empowering communities with AI-powered assistance and information.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Platform</h4>
+                        <a href="#home">Home</a>
+                        <a href="#ai-assistant">AI Assistant</a>
+                        <a href="#opportunities">Opportunities</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Community</h4>
+                        <a href="#community">Connect</a>
+                        <a href="#knowledge">Knowledge Hub</a>
+                        <a href="#issues">Report Issues</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="#contact">Contact</a>
+                        <a href="#contact">Emergency Help</a>
+                        <a href="#contact">FAQs</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 JanAI. All rights reserved. Made with ❤️ for the community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script_enhanced.js"></script>
+</body>
+</html>
